@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FlujoTV - Tu tienda virtual de entretenimiento. Suscríbete a planes familiares e individuales para disfrutar de series, películas y deportes en alta calidad.">
+    <meta name="keywords" content="FlujoTV, streaming, series, películas, deportes, suscripción, IPTV, entretenimiento">
+    <meta name="author" content="FlujoTV">
+    <title>FlujoTV - Tienda Virtual de Entretenimiento</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎥</text></svg>">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        header {
+            background-color: #ffffff;
+            color: #333;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border-bottom: 1px solid #e0e0e0;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            color: #007bff;
+        }
+        header p {
+            font-size: 1.2em;
+            margin: 10px 0 0 0;
+            color: #666;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+        }
+        .plan-card {
+            background: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            margin: 20px;
+            padding: 30px;
+            width: 45%;
+            min-width: 300px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #e0e0e0;
+        }
+        .plan-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+        }
+        .plan-card h2 {
+            color: #28a745;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+        }
+        .plan-card p {
+            font-size: 1.1em;
+            margin: 15px 0;
+        }
+        .prices {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .prices li {
+            margin: 10px;
+            width: 200px;
+        }
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(45deg, #007bff, #0056b3);
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            width: 100%;
+            height: 50px;
+            text-align: center;
+        }
+        .btn:hover {
+            background: linear-gradient(45deg, #0056b3, #004085);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        .btn:active {
+            transform: translateY(0);
+        }
+        .btn::before {
+            content: "🔒 ";
+            margin-right: 5px;
+        }
+        .floating-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(45deg, #28a745, #20c997);
+            color: white;
+            padding: 15px 20px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1em;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        .floating-btn:hover {
+            background: linear-gradient(45deg, #20c997, #17a2b8);
+            transform: scale(1.1);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+        }
+        .floating-btn::before {
+            content: "🛡️ ";
+        }
+        .trust-badges {
+            text-align: center;
+            margin: 20px 0;
+            font-size: 0.9em;
+            color: #666;
+        }
+        .trust-badges span {
+            margin: 0 10px;
+            padding: 5px 10px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            border: 1px solid #e0e0e0;
+        }
+        footer {
+            background-color: #ffffff;
+            color: #666;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            border-top: 1px solid #e0e0e0;
+            box-shadow: 0 -2px 4px rgba(0,0,0,0.1);
+        }
+        footer p {
+            margin: 0;
+        }
+        footer a {
+            color: #007bff;
+            text-decoration: none;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
+        @media (max-width: 768px) {
+            .plan-card {
+                width: 100%;
+            }
+            .prices {
+                flex-direction: column;
+                align-items: center;
+            }
+            .prices li {
+                width: 100%;
+                max-width: 300px;
+            }
+            .floating-btn {
+                bottom: 10px;
+                right: 10px;
+                font-size: 0.9em;
+                padding: 12px 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🎥 FlujoTV - Tu Tienda Virtual de Entretenimiento</h1>
+        <p>¡Suscríbete y disfruta de series, películas y deportes sin límites!</p>
+    </header>
+
+    <div class="container">
+        <div class="plan-card">
+            <h2>🔥 PLAN FAMILIAR (3 DISPOSITIVOS)</h2>
+            <p>🎬 ¡Vive la experiencia FlujoTV!<br>
+            Disfruta tus series, películas y deportes favoritos en hasta 3 dispositivos a la vez 📺</p>
+            
+            <p>💰 Seleccione el plan que desea comprar:</p>
+            <ul class="prices">
+                <li><a href="https://wa.me/51936301637?text=Hola%2C%20quiero%20suscribirme%20a%20FlujoTV%20Plan%20Familiar%201%20mes%20por%20S%2F15" class="btn" target="_blank">📅 1 mes: S/15</a></li>
+                <li><a href="https://wa.me/51936301637?text=Hola%2C%20quiero%20suscribirme%20a%20FlujoTV%20Plan%20Familiar%203%20meses%20por%20S%2F44" class="btn" target="_blank">🗓️ 3 meses: S/44</a></li>
+                <li><a href="https://wa.me/51936301637?text=Hola%2C%20quiero%20suscribirme%20a%20FlujoTV%20Plan%20Familiar%206%20meses%20por%20S%2F87" class="btn" target="_blank">🗓️ 6 meses: S/87</a></li>
+                <li><a href="https://wa.me/51936301637?text=Hola%2C%20quiero%20suscribirme%20a%20FlujoTV%20Plan%20Familiar%2012%20meses%20por%20S%2F170" class="btn" target="_blank">🗓️ 12 meses: S/170</a></li>
+            </ul>
+            
+            <p>💡 Compatible con Smart TV, celular, tablet o PC.<br>
+            🚀 Sin contratos, sin interrupciones, solo diversión.</p>
+        </div>
+        
+        <div class="plan-card">
+            <h2>💫 PLAN INDIVIDUAL (1 DISPOSITIVO)</h2>
+            <p>🎥 ¡Tu entretenimiento sin límites con FlujoTV!<br>
+            Perfecto para ti, en un solo dispositivo 📱</p>
+            
+            <p>💰 Seleccione el plan que desea comprar:</p>
+            <ul class="prices">
+                <li><a href="https://wa.me/51936301637?text=Hola%2C%20quiero%20suscribirme%20a%20FlujoTV%20Plan%20Individual%201%20mes%20por%20S%2F9" class="btn" target="_blank">📅 1 mes: S/9</a></li>
+                <li><a href="https://wa.me/51936301637?text=Hola%2C%20quiero%20suscribirme%20a%20FlujoTV%20Plan%20Individual%203%20meses%20por%20S%2F26" class="btn" target="_blank">🗓️ 3 meses: S/26</a></li>
+                <li><a href="https://wa.me/51936301637?text=Hola%2C%20quiero%20suscribirme%20a%20FlujoTV%20Plan%20Individual%206%20meses%20por%20S%2F52" class="btn" target="_blank">🗓️ 6 meses: S/52</a></li>
+                <li><a href="https://wa.me/51936301637?text=Hola%2C%20quiero%20suscribirme%20a%20FlujoTV%20Plan%20Individual%2012%20meses%20por%20S%2F100" class="btn" target="_blank">🗓️ 12 meses: S/100</a></li>
+            </ul>
+            
+            <p>💡 Calidad HD, soporte 24/7 y acceso inmediato.<br>
+            🚫 Sin contratos, sin complicaciones.</p>
+        </div>
+    </div>
+
+    <div class="trust-badges">
+        <span>🔒 Pago Seguro</span>
+        <span>🛡️ Datos Protegidos</span>
+        <span>✅ Soporte 24/7</span>
+        <span>📞 Atención Personalizada</span>
+    </div>
+
+    <a href="https://wa.me/51936301637?text=Hola%2C%20quiero%20comprar%20un%20panel%20en%20FlujoTV" class="floating-btn" target="_blank">SI DESEA COMPRAR UN PANEL SELECCIONE AQUI</a>
+
+    <footer>
+        <p>📞 Contáctanos: +51 936 301 637 | 💬 WhatsApp para soporte 24/7</p>
+        <p><a href="#terms">Términos y Condiciones</a> | <a href="#privacy">Política de Privacidad</a></p>
+        <p>&copy; 2023 FlujoTV. Todos los derechos reservados.</p>
+    </footer>
+</body>
+</html>
